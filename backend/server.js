@@ -14,9 +14,14 @@ const consultationRoutes = require('./routes/consultationRoutes');
 function createApp() {
   const app = express();
 
+  const allowedOrigins = (process.env.CLIENT_URL || '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean);
+
   app.use(
     cors({
-      origin: process.env.CLIENT_URL || '*',
+      origin: allowedOrigins.length > 0 ? allowedOrigins : '*',
       credentials: true,
     })
   );
